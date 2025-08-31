@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecuraFlowa</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <h1>SecuraFlowa</h1>
+    <button id="profileBtn">Profile</button>
+  </header>
+
+  <!-- Main container -->
+  <main class="container">
+    <!-- Auth Section -->
+    <section id="authSection" class="section active">
+      <h2>Welcome to SecuraFlowa</h2>
+      <p>Please Register or Login</p>
+
+      <!-- Register Form -->
+      <form id="registerForm">
+        <h3>Register</h3>
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <input type="date" required>
+        <select required>
+          <option value="">Select Gender</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+        <button type="submit">Register</button>
+      </form>
+
+      <!-- Login Form -->
+      <form id="loginForm">
+        <h3>Login</h3>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+      </form>
+    </section>
+
+    <!-- Dashboard -->
+<section id="dashboardSection" class="section">
+  <h2>Dashboard</h2>
+  
+  <div class="dashboard-summary">
+    <div class="balance-card">
+      <h3>Bank Balance</h3>
+      <p class="balance">₹12,450</p>
+    </div>
+    
+    <div class="transactions-card">
+      <h3>Recent Transactions</h3>
+      <ul>
+        <li>Sent ₹500 to Ramesh <span class="debit">-₹500</span></li>
+        <li>Received ₹1200 from Priya <span class="credit">+₹1200</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Profile -->
+    <section id="profileSection" class="section">
+      <h2>Your Profile</h2>
+      <img src="https://via.placeholder.com/100" alt="Profile" class="profile-pic">
+      <form id="profileForm">
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email">
+        <input type="tel" placeholder="Mobile Number">
+        <input type="date" placeholder="Date of Birth">
+        <select>
+          <option value="">Select Gender</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+        <input type="file" accept="image/*">
+        <button type="submit">Update Profile</button>
+      </form>
+    </section>
+
+    <!-- Pending Transactions -->
+    <section id="pendingSection" class="section">
+      <h2>Pending Transactions</h2>
+      <p>No pending transactions right now.</p>
+    </section>
+
+    <!-- Bank Balance -->
+    <section id="balanceSection" class="section">
+      <h2>Bank Balance</h2>
+      <p>Your balance: ₹12,450</p>
+    </section>
+
+    <!-- Send Money -->
+    <section id="sendSection" class="section">
+      <h2>Send Money</h2>
+      <form>
+        <input type="text" placeholder="Recipient Name" required>
+        <input type="number" placeholder="Amount (₹)" required>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+
+    <!-- Bank Analysis -->
+<section id="bankAnalysisSection" class="section">
+  <h2>Bank Analysis</h2>
+  <canvas id="analysisChart"></canvas>
+</section>
+
+<!-- Load Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button data-target="pendingSection">Pending</button>
+    <button data-target="balanceSection">Balance</button>
+    <button data-target="sendSection">Send</button>
+    <button data-target="analysisSection">Analysis</button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+<!-- Popup Notifications -->
+<div id="popupContainer"></div>
+
+<!-- Success Transaction Modal -->
+<div id="transactionSuccess" class="success-modal">
+  <div class="checkmark">✔</div>
+  <p>Transaction Successful!</p>
+</div>
+<!-- Login/Register Section -->
+<section id="authSection" class="section active">
+  <!-- login/register forms -->
+</section>
+
+<!-- Dashboard Section -->
+<section id="dashboardSection" class="section">
+  <!-- dashboard contents -->
+</section>

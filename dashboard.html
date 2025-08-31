@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SecuraFlowa - Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>SecuraFlowa</h1>
+    <button id="profileBtn">👤 Profile</button>
+    <button id="logoutBtn" class="btn danger">Logout</button>
+  </header>
+
+  <!-- Sections -->
+  <main class="container">
+    <section id="pendingSection" class="section active">
+      <h2>Pending Transactions</h2>
+      <ul id="pendingList"></ul>
+    </section>
+
+    <section id="balanceSection" class="section hidden">
+      <h2>Bank Balance</h2>
+      <h3 id="balance">₹0</h3>
+    </section>
+
+    <section id="sendSection" class="section hidden">
+      <h2>Send Money</h2>
+      <form id="sendForm">
+        <input type="text" id="sendTo" placeholder="Recipient Email" required>
+        <input type="number" id="sendAmount" placeholder="Amount (₹)" required>
+        <button type="submit" class="btn primary">Send</button>
+      </form>
+    </section>
+
+    <section id="analysisSection" class="section hidden">
+      <h2>Bank Analysis</h2>
+      <canvas id="analysisChart" width="300" height="200"></canvas>
+    </section>
+
+    <section id="profileSection" class="section hidden">
+      <h2>Edit Profile</h2>
+      <form id="profileForm">
+        <input type="text" id="profileName" placeholder="Full Name">
+        <input type="email" id="profileEmail" placeholder="Email">
+        <input type="text" id="profileMobile" placeholder="Mobile Number">
+        <input type="date" id="profileDob">
+        <select id="profileGender">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+          <option value="other">Other</option>
+        </select>
+        <label>Profile Picture: <input type="file" id="profilePic"></label>
+        <button type="submit" class="btn primary">Save</button>
+      </form>
+      <img id="profilePreview" class="profile-img" src="" alt="Profile Preview">
+    </section>
+  </main>
+
+  <!-- Bottom nav -->
+  <nav class="bottom-nav">
+    <button data-target="pendingSection">📝 Pending</button>
+    <button data-target="balanceSection">💰 Balance</button>
+    <button data-target="sendSection">💸 Send Money</button>
+    <button data-target="analysisSection">📊 Analysis</button>
+  </nav>
+
+  <div id="toast"></div>
+  <script src="dashboard.js"></script>
+</body>
+</html>
